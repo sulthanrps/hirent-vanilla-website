@@ -685,3 +685,92 @@ a {
     
     .footer__socials { justify-content: center; }
 }
+
+/* ================= DARK MODE ================= */
+body.dark-mode {
+    --clr-bg: #1a1a1a;
+    --clr-dark: #f5f5f5;
+    --clr-green: #6f8b4e;
+    --clr-green-deep: #2f3b2a;
+    --clr-orange: #e76f51;
+    --clr-orange-hover: #d65a3c;
+    --clr-promo: #2a2a2a;
+    --clr-news: #3a3a3a;
+    --shadow-light: #000000;
+}
+
+body {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.darkmode-switch {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 999;
+    width: 70px;
+    height: 35px;
+}
+
+.darkmode-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--clr-green-deep);
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "🌙";
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    left: 4px;
+    top: 3.5px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+.darkmode-switch input:checked + .slider {
+    background: var(--clr-orange);
+}
+
+.darkmode-switch input:checked + .slider::before {
+    transform: translateX(35px);
+    content: "☀️";
+}
+
+.darkmode-switch:hover .slider {
+    filter: brightness(0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.darkmode-switch:hover .slider::before {
+    transform: scale(1.05);
+}
+
+body.dark-mode .darkmode-switch:hover .slider {
+    filter: brightness(1.2);
+    box-shadow: 0 4px 10px rgba(255,255,255,0.2);
+}
+
+body.dark-mode .darkmode-switch input:checked:hover + .slider::before {
+    transform: translateX(35px) scale(1.05);
+}
+
+.darkmode-switch:active .slider {
+    transform: translateY(1px);
+    box-shadow: none;
+}
