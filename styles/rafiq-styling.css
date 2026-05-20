@@ -443,3 +443,41 @@ footer {
     width: 24px;
     height: 24px;
 }
+
+/* === TOAST NOTIFICATION POP-UP === */
+#cart-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--footer-bg);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+    font-weight: 600;
+    
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+#cart-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.qt-input::-webkit-outer-spin-button,
+.qt-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.main-image img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    transition: opacity 0.2s ease-in-out; 
+}
